@@ -1,0 +1,223 @@
+/* Product UI for lookbook images. Uses the site's slate (#4A4E67) and lilac accent (#a585cd). */
+
+/* ---------- product cards ---------- */
+.pv-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  width: 110px;
+  color: #4A4E67;
+  text-align: left;
+  text-decoration: none;
+}
+
+.pv-card-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background: #f0eef5;
+}
+
+.pv-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pv-card-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  color: #8a8fa8;
+}
+
+.pv-card-title {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.pv-card:hover .pv-card-title {
+  text-decoration: underline;
+  text-decoration-color: #a585cd;
+  text-underline-offset: 3px;
+}
+
+.pv-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+
+.pv-skeleton {
+  display: block;
+  flex: 0 0 auto;
+  width: 110px;
+  height: 147px;
+  border-radius: 8px;
+  background: #f0eef5;
+  animation: pv-pulse 1.2s ease-in-out infinite;
+}
+
+/* ---------- thumbnails on the photo ---------- */
+/* Hidden until the photo is hovered (mouse) or tapped (touch); a tap sets .is-visible from JS */
+.pv-peek-btn {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 4px 12px 4px 4px;
+  border: 2px solid #4A4E67;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #4A4E67;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.pv-peek-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .image-container:hover .pv-peek-btn,
+  .image-container:focus-within .pv-peek-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.pv-peek-btn:hover {
+  border-color: #a585cd;
+}
+
+.pv-avatar {
+  width: 28px;
+  height: 28px;
+  margin-left: -8px;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e6e1f0;
+}
+
+.pv-avatar:first-child {
+  margin-left: 0;
+}
+
+.pv-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pv-peek-label {
+  margin-left: 8px;
+}
+
+/* ---------- touch only ---------- */
+/* Tapping anywhere on the photo reveals the thumbnails; a tiny dot hints that the photo has products */
+.pv-tap-layer,
+.pv-peek-dot {
+  display: none;
+}
+
+@media (hover: none) {
+  .pv-tap-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .pv-peek-dot {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 2;
+    display: block;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #a585cd;
+    box-shadow: 0 0 0 1px rgba(74, 78, 103, 0.4);
+    pointer-events: none;
+  }
+
+  .pv-peek-btn.is-visible ~ .pv-peek-dot {
+    display: none;
+  }
+}
+
+/* ---------- tray ---------- */
+.pv-tray {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  padding: 16px 14px 60px;
+  overflow-x: auto;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.97) 75%, rgba(255, 255, 255, 0));
+  color: #4A4E67;
+  text-align: left;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.pv-tray.is-open {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@keyframes pv-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ---------- product page: "Seen in" ---------- */
+.pv-seen-in {
+  margin-top: 3rem;
+}
+
+.pv-seen-in-lookbook {
+  margin-bottom: 2.5rem;
+}
+
+.pv-seen-in-lookbook h3 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 100;
+}
+
+.pv-seen-in-lookbook h3 a {
+  color: #4A4E67;
+  text-decoration: underline;
+  text-decoration-color: #a585cd;
+  text-underline-offset: 4px;
+}

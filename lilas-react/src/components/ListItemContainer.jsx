@@ -1,13 +1,13 @@
 import { useNavigate } from 'react-router-dom';
+import { lookbookUrl } from '../helpers/lookbookUrl.js';
 
-export default function ListItemContainer({thumbnailUrl, lookbookName, images}) {
+export default function ListItemContainer({thumbnailUrl, lookbookName, images, productHandlesByImage = []}) {
     const displayName = lookbookName.replace(/-/g, ' ');
     const navigate = useNavigate();
 
     const handleClick = () => {
-        // Encode images as URL parameter and open in new tab
-        const imagesParam = encodeURIComponent(JSON.stringify(images));
-        window.open(`/lookbook/${lookbookName}?images=${imagesParam}`, '_blank');
+        // Open the lookbook in a new tab
+        window.open(lookbookUrl(lookbookName, images, productHandlesByImage), '_blank');
     };
 
     return (

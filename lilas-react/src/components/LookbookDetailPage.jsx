@@ -22,6 +22,17 @@ function LookbookDetailPage() {
         return <div>Lookbook not found</div>;
     }
 
+    // Product handles by image position ({} for lookbooks without products)
+    let productsByIndex = location.state?.productsByIndex ?? {};
+
+    if (searchParams.get('products')) {
+        try {
+            productsByIndex = JSON.parse(decodeURIComponent(searchParams.get('products')));
+        } catch (e) {
+            console.error('Failed to parse products from URL params:', e);
+        }
+    }
+
     return (
         <div>
             <LilasHeader />
@@ -32,6 +43,7 @@ function LookbookDetailPage() {
                         key={`${lookbookName}-${imageIndex}`}
                         imageUrl={imageUrl}
                         alt={`${lookbookName} image ${imageIndex + 1}`}
+                        productHandles={productsByIndex[imageIndex] ?? []}
                     />
                 ))}
             </div>

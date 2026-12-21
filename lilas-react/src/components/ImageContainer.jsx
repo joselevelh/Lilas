@@ -1,6 +1,7 @@
 import {useState} from "react";
+import ProductLauncher from "./products/ProductLauncher.jsx";
 
-export default function ImageContainer({ imageUrl, alt = "Image", season, tags = [] }) {
+export default function ImageContainer({ imageUrl, alt = "Image", season, tags = [], productHandles = [] }) {
     const [isLoading, setIsLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
 
@@ -34,6 +35,9 @@ export default function ImageContainer({ imageUrl, alt = "Image", season, tags =
                     onError={handleImageError}
                 />
             )}
+
+            {/* Only renders for images that have products, so older lookbooks look exactly as before */}
+            <ProductLauncher handles={productHandles} />
 
             {/*<div className="image-info">*/}
             {/*    <h3>{alt}</h3>*/}

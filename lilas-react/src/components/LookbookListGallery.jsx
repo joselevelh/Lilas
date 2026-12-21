@@ -1,6 +1,7 @@
 import ImageContainer from "./ImageContainer.jsx";
 import {useEffect, useState} from "react";
 import ListItemContainer from "./ListItemContainer.jsx";
+import {getProductHandles} from "../helpers/fetchProducts.jsx";
 
 export default function LookbookListGallery({selectedFilter, fetchFunction}) {
     const [filteredLookbooks, setFilteredLookbooks] = useState([])
@@ -71,7 +72,8 @@ export default function LookbookListGallery({selectedFilter, fetchFunction}) {
                 key={`${lookbook.lookbook_name}-${imageIndex}`}
                 lookbookName={lookbook.lookbook_name}
                 thumbnailUrl={lookbook.images[0]}
-                images={lookbook.images}/>
+                images={lookbook.images}
+                productHandlesByImage={lookbook.images.map(imageUrl => getProductHandles(lookbook, imageUrl))}/>
         )}
 
 
