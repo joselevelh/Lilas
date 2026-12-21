@@ -9,21 +9,26 @@ on:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lilas-react  # the app lives in a subfolder of the repo
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'  # or '20' for latest LTS
+          node-version: '20'  # vite 7 needs Node 20.19+, same major as lilas-react/.nvmrc
           cache: 'npm'
-          
+          cache-dependency-path: lilas-react/package-lock.json
+
       - name: Install dependencies and build
         run: npm ci && npm run build
-        
+
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BIONIC_FREEHOLD_415417 }}
           channelId: live
           projectId: bionic-freehold-415417
+          entryPoint: lilas-react  # where firebase.json lives
