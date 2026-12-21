@@ -30,3 +30,16 @@ export const fetchUntaggedLookbooks = async (tags, nextCursor) => {
     console.log('response', response);
     return response.json();
 };
+
+export const fetchAllLookbooks = async (tags, nextCursor) => {
+    const endpointUrl = baseUrl + '/lookbooks/all/';
+    const params = new URLSearchParams();
+
+    // Add cursor to query if it's not ""
+    if (nextCursor) {
+        params.append('cursor', nextCursor)
+    }
+
+    const response = await fetch(`${endpointUrl}?${params.toString()}`);
+    return response.json();
+};

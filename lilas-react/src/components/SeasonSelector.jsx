@@ -1,4 +1,6 @@
-export default function SeasonSelector({ selectedSeasons, setSelectedSeasons }) {
+import { NON_SEASONAL_LABEL } from "../helpers/lookbookFilters.js";
+
+export default function SeasonSelector({ selectedSeasons, setSelectedSeasons, nonSeasonalSelected, toggleNonSeasonal }) {
 
     const seasons = [
         { name: 'spring', color: '#6F8D4DFF' },
@@ -35,6 +37,17 @@ export default function SeasonSelector({ selectedSeasons, setSelectedSeasons }) 
                     </button>
                 );
             })}
+            <button
+                className={`season-button ${nonSeasonalSelected ? 'selected' : ''}`}
+                data-season="non-seasonal"
+                style={{
+                    borderColor: '#4A4E67',
+                    color: nonSeasonalSelected ? '#ffffff' : '#4A4E67'
+                }}
+                onClick={toggleNonSeasonal}
+            >
+                {NON_SEASONAL_LABEL}
+            </button>
         </div>
     );
 }
