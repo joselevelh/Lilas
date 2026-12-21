@@ -30,6 +30,8 @@ export default function ImageContainer({ imageUrl, alt = "Image", season, tags =
                 <img
                     src={imageUrl}
                     alt={alt}
+                    loading="lazy"
+                    decoding="async"
                     className={`rounded-image ${isLoading ? 'loading' : ''}`}
                     onLoad={handleImageLoad}
                     onError={handleImageError}
