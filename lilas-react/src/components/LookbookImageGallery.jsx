@@ -1,4 +1,5 @@
 import ImageContainer from "./ImageContainer.jsx";
+import {getProductHandles} from "../helpers/fetchProducts.jsx";
 import {useEffect, useState} from "react";
 
 export default function LookbookImageGallery({selectedFilter, fetchFunction}) {
@@ -71,6 +72,7 @@ export default function LookbookImageGallery({selectedFilter, fetchFunction}) {
                     key={`${lookbook.lookbook_name}-${imageIndex}`}
                     imageUrl={imageUrl}
                     alt={`${lookbook.lookbook_name} image ${imageIndex + 1}`}
+                    productHandles={getProductHandles(lookbook, imageUrl)}
                 />
             ))
         )}

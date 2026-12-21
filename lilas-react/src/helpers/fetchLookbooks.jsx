@@ -1,4 +1,4 @@
-const baseUrl = 'https://simpleapis-591945115175.us-central1.run.app';
+export const baseUrl = 'https://simpleapis-591945115175.us-central1.run.app';
 
 export const fetchLookbooksByTag = async (tags, nextCursor) => {
     const endpointUrl = baseUrl + '/lookbooks/any/';
