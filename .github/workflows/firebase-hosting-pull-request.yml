@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'  # vite 7 needs Node 20.19+, same major as lilas-react/.nvmrc
+          node-version: '22'  # firebase-tools (run by the deploy action) needs Node 22+, vite 7 needs 20.19+
           cache: 'npm'
           cache-dependency-path: lilas-react/package-lock.json
 
