@@ -46,6 +46,7 @@ export default function ProductPage() {
                                         imageUrl={imageUrl}
                                         alt={`${lookbook.lookbook_name} photo with ${product?.title ?? handle}`}
                                         productHandles={getProductHandles(lookbook, imageUrl)}
+                                        lookbookName={lookbook.lookbook_name}
                                     />
                                 ))}
                             </div>

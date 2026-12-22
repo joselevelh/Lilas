@@ -44,6 +44,7 @@ function LookbookDetailPage() {
                         imageUrl={imageUrl}
                         alt={`${lookbookName} image ${imageIndex + 1}`}
                         productHandles={productsByIndex[imageIndex] ?? []}
+                        lookbookName={lookbookName}
                     />
                 ))}
             </div>
