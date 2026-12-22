@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import ProductCard from "./ProductCard.jsx";
+import {trackEvent} from "../../helpers/trackEvent.js";
 import {useEscape, useProducts} from "./productHooks.js";
 import "./products.css";
 
@@ -13,7 +14,7 @@ const label = (count) => `${count} ${count === 1 ? 'product' : 'products'}`;
  * Mouse: the thumbnails appear while the photo is hovered. Touch: a tiny dot marks the photo, tapping
  * the photo shows the thumbnails for a few seconds.
  */
-export default function ProductLauncher({handles}) {
+export default function ProductLauncher({handles, lookbookName, imageName}) {
     const [open, setOpen] = useState(false);
     const [revealed, setRevealed] = useState(false);  // touch screens: set by tapping the photo
     const hasProducts = handles.length > 0;
@@ -44,13 +45,21 @@ export default function ProductLauncher({handles}) {
         if (open) setOpen(false);
         setRevealed(!open);
     };
+    const toggleTray = () => {
+        if (!open) trackEvent('product_tray_open', {
+            lookbook_name: lookbookName,
+            image_name: imageName,
+            product_count: handles.length,
+        });
+        setOpen(!open);
+    };
 
     return (
         <>
             <button className="pv-tap-layer" aria-hidden="true" tabIndex={-1} onClick={tapPhoto}/>
             <button className={`pv-peek-btn ${open || revealed ? 'is-visible' : ''}`} aria-expanded={open}
                     aria-label={`${open ? 'Hide' : 'Show'} ${label(handles.length)} in this photo`}
-                    onClick={() => setOpen(!open)}>
+                    onClick={toggleTray}>
                 {avatars.map(product => (
                     <span key={product.handle} className="pv-avatar">
                         {product.images?.[0] && <img src={product.images[0]} alt=""/>}
@@ -62,7 +71,9 @@ export default function ProductLauncher({handles}) {
             <div ref={tray} className={`pv-tray ${open ? 'is-open' : ''}`}>
                 <div className="pv-list">
                     {products.length > 0
-                        ? products.map(product => <ProductCard key={product.handle} product={product}/>)
+                        ? products.map(product => (
+                            <ProductCard key={product.handle} product={product}
+                                         lookbookName={lookbookName} imageName={imageName}/>))
                         : handles.map(handle => <span key={handle} className="pv-skeleton"/>)}
                 </div>
             </div>

@@ -73,6 +73,7 @@ export default function LookbookImageGallery({selectedFilter, fetchFunction}) {
                     imageUrl={imageUrl}
                     alt={`${lookbook.lookbook_name} image ${imageIndex + 1}`}
                     productHandles={getProductHandles(lookbook, imageUrl)}
+                    lookbookName={lookbook.lookbook_name}
                 />
             ))
         )}
